@@ -1,0 +1,18 @@
+<nav class="navbar">
+  <a routerLink="/materials" class="navbar-brand">Material HUB</a>
+  <div class="navbar-menu">
+
+    <ng-container *ngIf="isLoggedIn">
+      <a routerLink="/materials" routerLinkActive="active" class="nav-link">Materials</a>
+      <a routerLink="/materials/new" routerLinkActive="active" class="nav-link">New Material</a>
+      <span routerLinkActive="active" class="nav-user">Hello, {{currentUser?.name}}</span>
+      <button (click)="logout()" class="nav-link btn-logout">Logout</button>
+    </ng-container>
+
+    <ng-container *ngIf="!isLoggedIn">
+      <a routerLink="/login" routerLinkActive="active" class="nav-link">Login</a>
+      <a routerLink="/signup" routerLinkActive="active" class="nav-link">Register</a>
+    </ng-container>
+
+  </div>
+</nav>

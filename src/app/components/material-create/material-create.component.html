@@ -1,0 +1,48 @@
+<div class="page">
+  <h2>New Material</h2>
+
+  <div *ngIf="errorMessage" class="alert error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="alert success">{{ successMessage }}</div>
+
+  <form (ngSubmit)="submit()" #f="ngForm" class="form">
+    <div class="row">
+      <label>Course Code *</label>
+      <input name="course_code" [(ngModel)]="model.course_code" required />
+    </div>
+
+    <div class="row">
+      <label>Course Name *</label>
+      <input name="course_name" [(ngModel)]="model.course_name" required />
+    </div>
+
+    <div class="row">
+      <label>Professor *</label>
+      <input name="professor" [(ngModel)]="model.professor" required />
+    </div>
+
+    <div class="row">
+      <label>Semester * <span class="hint">format: YYYY.N (1,2,3)</span></label>
+      <input name="semester" [(ngModel)]="model.semester" required placeholder="2026.1" />
+    </div>
+
+    <div class="row">
+      <label>Title *</label>
+      <input name="title" [(ngModel)]="model.title" required />
+    </div>
+
+    <div class="row">
+      <label>URL *</label>
+      <input name="url" [(ngModel)]="model.url" required placeholder="https://..." />
+    </div>
+
+    <div class="row">
+      <label>Description</label>
+      <textarea name="description" [(ngModel)]="model.description" rows="4"></textarea>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="submitting">{{ submitting ? 'Saving...' : 'Create' }}</button>
+      <button type="button" class="secondary" (click)="cancel()" [disabled]="submitting">Cancel</button>
+    </div>
+  </form>
+</div>

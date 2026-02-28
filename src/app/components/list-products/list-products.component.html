@@ -1,0 +1,9 @@
+<div>
+  <h1>LIST OF PRODUCTS</h1>
+  <h3>CART: CAD$ {{sum}}</h3>
+  <div *ngFor="let product of products">
+    <app-product-item [product]="product" (addToCart)="onAddToCart($event)"></app-product-item>
+  </div>
+</div>
+
+

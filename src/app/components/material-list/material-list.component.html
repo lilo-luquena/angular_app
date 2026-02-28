@@ -1,0 +1,80 @@
+<div class="page-container">
+
+  <div *ngIf="loading" class="status">Loading…</div>
+  <div *ngIf="errorMessage" class="status error">{{ errorMessage }}</div>
+
+  <div class="material-list">
+    <div *ngFor="let m of materials" class="material-card">
+
+      <!-- VIEW MODE -->
+      <ng-container *ngIf="editingMaterialId !== m.id; else editMode">
+        <div class="card-content">
+          <h4>{{m.title}}</h4>
+          <p class="meta">{{m.course_code}} - {{m.course_name}}</p>
+          <p class="meta">Professor: {{m.professor}} - {{m.semester}}</p>
+          <p class="description">Description: {{m.description}}</p>
+          <small class="card-author">By: {{m.posted_by_user.email}}</small>
+        </div>
+
+        <div class="card-actions">
+          <a [href]="m.url" target="_blank" class="btn btn-view">View</a>
+
+          <!-- Owner-only actions -->
+          <button *ngIf="isOwner(m)" class="btn btn-edit" (click)="startEdit(m)">Edit</button>
+          <button *ngIf="isOwner(m)" class="btn btn-delete" (click)="deleteMaterial(m.id)">Delete</button>
+        </div>
+      </ng-container>
+
+      <!-- EDIT MODE -->
+      <ng-template #editMode>
+        <div class="card-content">
+          <h4>Edit material</h4>
+
+          <label class="field">
+            <span>Title</span>
+            <input [(ngModel)]="editModel.title" />
+          </label>
+
+          <label class="field">
+            <span>URL</span>
+            <input [(ngModel)]="editModel.url" />
+          </label>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea rows="3" [(ngModel)]="editModel.description"></textarea>
+          </label>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Course code</span>
+              <input [(ngModel)]="editModel.course_code" />
+            </label>
+
+            <label class="field">
+              <span>Semester</span>
+              <input [(ngModel)]="editModel.semester" placeholder="YYYY.N" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Course name</span>
+            <input [(ngModel)]="editModel.course_name" />
+          </label>
+
+          <label class="field">
+            <span>Professor</span>
+            <input [(ngModel)]="editModel.professor" />
+          </label>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-view" (click)="saveEdit(m.id)">Save</button>
+          <button class="btn btn-edit" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </ng-template>
+
+    </div>
+  </div>
+
+</div>

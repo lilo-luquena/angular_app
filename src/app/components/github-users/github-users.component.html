@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>SEARCH ONE GITHUB USER</h2>
+
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Enter your username..."
+      [(ngModel)]="username"
+    />
+
+    <button (click)="searchUser()">Search</button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{errorMessage}}
+  </div>
+
+  <div *ngIf="userData" class="user-card">
+    <img [src]="userData.avatar_url" />
+    <div class="info">
+        <h3>{{userData.name}}</h3>
+        <p *ngIf="userData.bio">Bio: {{userData.bio}}</p>
+    </div>
+  </div>
+</div>
+
+
+
+
+<h1>CAT FACTS</h1>
+<h2>{{catFact}}</h2>
